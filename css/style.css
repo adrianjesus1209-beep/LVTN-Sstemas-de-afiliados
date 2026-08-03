@@ -1,0 +1,590 @@
+/* =================================================== */
+/*             FICHERO CSS ORIGINAL (REORDENADO)       */
+/* =================================================== */
+
+/* --- 1. ESTILOS GENERALES Y GLOBALES --- */
+*, *::before, *::after {
+    box-sizing: border-box;
+}
+
+body {
+    font-family: 'Nunito', sans-serif;
+    font-weight: 400;
+    line-height: 1.6;
+    -webkit-font-smoothing: antialiased;
+    -moz-osx-font-smoothing: grayscale;
+    color: #ffffff;
+    margin: 0;
+    padding: 0;
+    scroll-behavior: smooth;
+}
+
+.page-background {
+    background-image: url('img/fondo-noche.webp');
+    background-size: cover;
+    background-attachment: fixed;
+    position: fixed;
+    top: 0; left: 0;
+    width: 100%; height: 100%;
+    z-index: -1;
+}
+
+.page-content {
+    position: relative;
+    z-index: 1;
+    background-color: transparent;
+}
+
+.letra-roja { color: #f00; }
+
+h1, h2, h3, h4, h5, h6, .btn {
+  font-family: 'Montserrat', sans-serif; /* <-- CAMBIO AQUÍ */
+  font-weight: 700;
+}
+
+/* --- 2. LAYOUT: HEADER Y FOOTER --- */
+header {
+    background-color: rgba(14, 11, 18, 0.8);
+    backdrop-filter: blur(10px);
+    -webkit-backdrop-filter: blur(10px);
+    padding: 16px 0;
+    position: fixed;
+    width: 100%;
+    top: 0;
+    z-index: 1000;
+}
+
+nav {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    max-width: 1200px;
+    margin: 0 auto;
+    padding: 0 20px;
+}
+
+.logo img { height: 40px; }
+
+.home-button {
+    position: absolute;
+    left: 50%;
+    top: 50%;
+    transform: translate(-50%, -50%);
+}
+.home-button a {
+    color: #ffffff;
+    font-weight: bold;
+    font-size: 13px;
+    text-transform: uppercase;
+    text-decoration: none;
+    padding: 8px 16px;
+    transition: color 0.3s ease;
+}
+
+.home-button a:hover { color: #d42a3e; }
+
+nav ul { list-style: none; margin: 0; padding: 0; display: flex; }
+nav ul li { margin-left: 35px; position: relative; }
+nav ul li a { text-decoration: none; color: #ffffff; font-weight: bold; font-size: 13px; transition: color 0.3s ease; }
+nav ul li a:hover { color: #d42a3e; font-weight: bold; }
+
+footer {
+    padding: 30px 40px;
+    background-color: #0e0b12;
+    border-top: 1px solid rgba(255, 255, 255, 0.1);
+    position: relative;
+    display: flex;
+    justify-content: flex-end;
+    align-items: center;
+    font-size: 0.9em;
+    color: #aaa;
+}
+footer > p {
+    position: absolute;
+    left: 50%;
+    transform: translateX(-50%);
+    margin: 0;
+    white-space: nowrap;
+}
+.footer-links { display: flex; gap: 15px; }
+.footer-links a { background-color: rgba(36, 36, 46, 0.6); border: 1px solid rgba(255, 255, 255, 0.15); color: #d1d1d1; padding: 5px 20px; border-radius: 25px; text-decoration: none; }
+.footer-links a:hover { background-color: rgba(63, 63, 80, 0.77); border-color: rgba(88, 85, 97, 0.596); color: #ffffff; }
+
+/* --- 3. COMPONENTES REUTILIZABLES (BOTONES, MENÚS, MODALES, ETC.) --- */
+
+/* Botones */
+.auth-buttons { display: flex; align-items: center; gap: 10px; }
+.btn { font-size: 0.95em; text-transform: uppercase; letter-spacing: 0.9px; border-radius: 5px; padding: 8px 16px; cursor: pointer; border: 2px solid transparent; text-decoration: none; position: relative; overflow: hidden; transition: all 0.3s ease; color: #fff; }
+.btn::after { content: ''; position: absolute; top: -50%; left: -50%; width: 20%; height: 300%; background: rgba(255,255,255,0.15); transform: rotate(45deg); opacity: 0; transition: left 0.8s ease-in-out, opacity 0.25s ease; pointer-events: none; }
+.btn:hover { transform: translateY(-3px); box-shadow: 0 5px 15px rgba(212,42,62,0.5); }
+.btn:hover::after { opacity: 1; left: 130%; }
+.btn-login { background-color: transparent; border-color: #d42a3e; }
+.btn-login:hover { background-color: #d42a3e; border-color: #d42a3e; }
+.btn-register { background-color: #d42a3e; border-color: #d42a3e; }
+.btn-register:hover { background-color: #ff3c52; border-color: #ff3c52; }
+
+/* Menús Desplegables y Perfil de Usuario */
+.dropdown-content { display: none; position: absolute; background-color: #332d46; min-width: 160px; box-shadow: 0px 8px 16px 0px rgba(41, 9, 9, 0.2); z-index: 2; padding: 10px 0; border-radius: 10px; top: 100%; left: 0; }
+.dropdown-content li { margin: 0; }
+.dropdown-content li a { font-size: 15px; color: #ffffff; padding: 10px 40px; text-decoration: none; display: block; transition: background-color 0.3s ease; }
+.dropdown-content li a:hover { background-color: rgba(255, 72, 0, 0.212); }
+.dropdown:hover .dropdown-content { display: block; }
+.user-profile { position: relative; }
+.user-profile .user-info { display: flex; align-items: center; gap: 10px; text-decoration: none; color: #ffffff; font-weight: bold; font-size: 14px; padding: 5px 10px; border-radius: 5px; transition: background-color 0.3s ease; cursor: pointer; }
+.user-profile .user-info .fa-user-circle { font-size: 24px; color: #d42a3e; }
+.user-profile:hover .user-info { background-color: rgba(255, 255, 255, 0.1); }
+.user-dropdown { right: 0; left: auto; min-width: 200px; }
+.user-dropdown li a { display: flex; align-items: center; gap: 12px; padding: 12px 20px; }
+.user-dropdown li a i { width: 15px; text-align: center; color: #cccccc; }
+.profile-dropdown { position: relative; }
+.profile-toggle { background: transparent; border: none; cursor: pointer; display: flex; align-items: center; gap: 8px; padding: 4px; border-radius: 50px; transition: background-color 0.2s ease; }
+.profile-toggle:hover { background-color: rgba(255, 255, 255, 0.1); }
+.profile-toggle .fa-chevron-down { color: #aaa; font-size: 0.8em; transition: transform 0.3s ease; }
+.profile-dropdown:hover .fa-chevron-down { transform: rotate(180deg); }
+.profile-pic-nav { width: 36px; height: 36px; border-radius: 50%; object-fit: cover; border: 2px solid rgba(255, 255, 255, 0.2); }
+.dropdown-menu { display: none; position: absolute; top: calc(100% + 10px); right: 0; width: 280px; background-color: #20202a; border-radius: 8px; box-shadow: 0 10px 30px rgba(0, 0, 0, 0.5); border: 1px solid rgba(255, 255, 255, 0.1); overflow: hidden; z-index: 1100; }
+.dropdown-menu.active { display: block; }
+.dropdown-menu .menu-header { display: flex; align-items: center; gap: 15px; padding: 20px; border-bottom: 1px solid rgba(255, 255, 255, 0.1); }
+.profile-pic-menu { width: 50px; height: 50px; border-radius: 50%; object-fit: cover; }
+.dropdown-menu .user-info { line-height: 1.3; }
+.dropdown-menu .user-info .username { font-family: 'Montserrat', sans-serif; font-weight: 700; font-size: 1.1em; color: #ffffff; }
+.dropdown-menu .user-info a { color: #aaa; font-size: 0.9em; text-decoration: none; transition: color 0.2s; }
+.dropdown-menu .user-info a:hover { color: #d42a3e; }
+.dropdown-menu ul { list-style: none; padding: 10px 0; margin: 0; }
+.dropdown-menu ul li a { display: flex; align-items: center; gap: 15px; padding: 12px 20px; color: #ccc; text-decoration: none; font-size: 0.95em; transition: background-color 0.2s, color 0.2s; }
+.dropdown-menu ul li a:hover { background-color: rgba(212, 42, 62, 0.2); color: #ffffff; }
+.dropdown-menu ul li a i { width: 20px; text-align: center; font-size: 1.1em; color: #888; }
+.user-info .header-profile-pic { width: 39px; height: 39px; border-radius: 50%; object-fit: cover; margin-right: 1px; vertical-align: middle; border: 1px solid #fff; }
+.user-info .header-default-icon { font-size: 28px; color: #e0e0e0; vertical-align: middle; margin-right: 1px; width: 32px; text-align: center; display: inline-block; }
+
+/* Mensajes de Alerta */
+.message { display: block; max-width: 600px; margin: 20px auto; padding: 14px 20px; border-radius: 12px; font-weight: 600; font-size: 1rem; text-align: center; box-shadow: 0 0 12px rgba(0, 0, 0, 0.35); animation: fadeIn 0.5s ease-in-out; }
+.message.success { background: linear-gradient(135deg, #1a1a1a, #0d0d0d); color: #4CAF50; border: 2px solid #4CAF50; }
+.message.error { background: linear-gradient(135deg, #1a1a1a, #0d0d0d); color: #ff4d4f; border: 2px solid #ff4d4f; }
+@keyframes fadeIn { from { opacity: 0; transform: translateY(-8px); } to { opacity: 1; transform: translateY(0); } }
+@keyframes fadeOut { from { opacity: 1; } to { opacity: 0; } }
+.message.fade-out { animation: fadeOut 1s forwards; }
+
+/* Modales */
+.modal-overlay { position: fixed; top: 0; left: 0; width: 100%; height: 100%; background-color: rgba(0, 0, 0, 0.85); backdrop-filter: blur(8px); -webkit-backdrop-filter: blur(8px); z-index: 2000; display: flex; justify-content: center; align-items: center; opacity: 0; visibility: hidden; transition: opacity 0.3s ease, visibility 0.3s ease; cursor: pointer; }
+.modal-overlay.active { opacity: 1; visibility: visible; }
+.modal-content { background-color: rgba(20, 16, 28, 0.95); border: 1px solid rgba(212, 42, 62, 0.3); padding: 30px 40px; border-radius: 15px; max-width: 650px; width: 90%; text-align: left; transform: scale(0.9); transition: transform 0.3s ease; cursor: default; }
+.modal-overlay.active .modal-content { transform: scale(1); }
+.modal-image-placeholder { width: 100%; height: 200px; background-color: rgba(0, 0, 0, 0.3); border-radius: 10px; margin-bottom: 25px; overflow: hidden; position: relative; }
+.modal-image-placeholder img { width: 100%; height: 100%; object-fit: cover; display: block; }
+.modal-image-placeholder:empty::after { content: 'ESPACIO PARA IMAGEN'; position: absolute; top: 50%; left: 50%; transform: translate(-50%, -50%); color: #555; font-family: 'Orbitron', sans-serif; letter-spacing: 2px; }
+.modal-content h3 { font-family: 'Orbitron', sans-serif; font-size: 1.8em; color: #ffffff; margin-top: 0; margin-bottom: 15px; border-bottom: 1px solid rgba(212, 42, 62, 0.5); padding-bottom: 10px; }
+.modal-content p { font-family: 'Nunito', sans-serif; color: #ccc; font-size: 1.1em; line-height: 1.7; }
+
+/* Barra de Carga */
+#loading-bar { position: fixed; top: 0; left: 0; width: 100%; height: 3px; background-color: #ff0000; z-index: 9999; box-shadow: 0 0 10px rgba(255, 0, 0, 0.7); animation: pulse-glow 1.5s infinite alternate; transform: scaleX(0); transform-origin: left; opacity: 1; transition: transform 0.3s ease-out, opacity 0.5s ease 0.3s; }
+#loading-bar.loading { transform: scaleX(0.9); transition: transform 15s cubic-bezier(0.23, 1, 0.32, 1); }
+#loading-bar.finished { transform: scaleX(1); opacity: 0; transition: transform 0.3s ease-in-out, opacity 0.5s ease 0.3s; }
+@keyframes pulse-glow { from { box-shadow: 0 0 5px rgba(255, 0, 0, 0.6), 0 0 10px rgba(255, 0, 0, 0.6); } to { box-shadow: 0 0 15px rgba(255, 0, 0, 1), 0 0 25px rgba(255, 0, 0, 1); } }
+
+/* --- 4. SECCIONES DE PÁGINA --- */
+main { padding-top: 80px; }
+main section { padding: 100px 0; text-align: center; position: relative; }
+.section-title h2 { font-size: 3em; margin-bottom: 30px; color: #ffffff; text-transform: uppercase; letter-spacing: 2px; }
+
+/* Hero Section */
+.hero-section { height: 90vh; min-height: 700px; display: flex; flex-direction: column; justify-content: flex-start; align-items: center; position: relative; gap: 5px; padding-top: 5vh; }
+.hero-content-block { position: relative; background-color: rgba(12, 9, 22, 0.7); backdrop-filter: blur(5px); -webkit-backdrop-filter: blur(5px); padding: 50px 60px; width: 100%; max-width: 900px; text-align: center; border: 1px solid rgba(255, 255, 255, 0.05); clip-path: polygon(30px 0%, 100% 0%, 100% calc(100% - 30px), calc(100% - 30px) 100%, 0% 100%, 0% 30px); }
+.hero-content-block::before { content: ''; position: absolute; top: -2px; left: -2px; width: 150px; height: 150px; border-top: 2px solid #d42a3e; border-left: 2px solid #d42a3e; clip-path: polygon(30px 0%, 100% 0%, 100% 100%, 0% 100%, 0% 30px); }
+.hero-content-block::after { content: ''; position: absolute; bottom: -2px; right: -2px; width: 150px; height: 150px; border-bottom: 2px solid #d42a3e; border-right: 2px solid #d42a3e; clip-path: polygon(0 0, 100% 0, 100% calc(100% - 30px), calc(100% - 30px) 100%, 0 100%); }
+.hero-logo-main img { height: 170px; margin-bottom: 0; }
+.quote-box { background-color: transparent; border: none; box-shadow: none; padding: 0; }
+.quote-box h1 { font-family: 'Orbitron', sans-serif; font-size: 1.9em; line-height: 1.5; font-weight: 400; margin: 0; }
+.quote-box h1 .highlight-letter { color: #ff001e; font-weight: 700; }
+.hero-actions { margin-top: 20px; z-index: 1; display: flex; justify-content: center; gap: 20px; }
+.btn-hero-action { padding: 15px 35px; font-size: 1.1em; }
+
+/* About Section (Tabs) */
+.about-section { background-color: rgba(10, 10, 10, 0.8); }
+.tabs-container { display: flex; max-width: 950px; margin: 40px auto 0; gap: 30px; background-color: rgba(12, 9, 22, 0.7); backdrop-filter: blur(5px); -webkit-backdrop-filter: blur(5px); padding: 30px; border-radius: 15px; border: 1px solid rgba(255, 255, 255, 0.05); }
+.tabs-nav { flex: 0 0 300px; display: flex; flex-direction: column; gap: 10px; }
+.tab-button { width: 100%; padding: 15px 20px; font-family: 'Orbitron', sans-serif; font-size: 1.1em; font-weight: 700; color: #cccccc; background-color: transparent; border: none; border-left: 4px solid rgba(255, 255, 255, 0.1); text-align: left; cursor: pointer; transition: all 0.3s ease; display: flex; align-items: center; gap: 15px; }
+.tab-button:hover { background-color: rgba(255, 255, 255, 0.05); color: #ffffff; }
+.tab-button.active { background-color: rgba(212, 42, 62, 0.1); border-left: 4px solid #d42a3e; color: #ffffff; }
+.tabs-content { flex-grow: 1; padding-left: 30px; border-left: 1px solid rgba(255, 255, 255, 0.1); }
+.tab-pane { display: none; animation: fadeInContent 0.6s ease forwards; }
+.tab-pane.active { display: block; }
+.tab-pane h3 { font-family: 'Montserrat', sans-serif; font-size: 1.8em; color: #ffffff; margin-top: 0; margin-bottom: 15px; }
+.tab-pane p { font-size: 1.1em; color: #b0b0c0; line-height: 1.7; }
+@keyframes fadeInContent { from { opacity: 0; transform: translateY(15px); } to { opacity: 1; transform: translateY(0); } }
+
+/* Opportunities Section */
+.opportunities-section { background-color: rgba(20, 20, 20, 0.9); }
+.opportunity-cards { display: grid; grid-template-columns: repeat(auto-fit, minmax(300px, 1fr)); gap: 30px; max-width: 1000px; margin: 0 auto; }
+.opportunity-card { background-color: rgba(30, 30, 30, 0.95); padding: 30px; border-radius: 10px; text-align: left; transition: transform 0.3s ease, box-shadow 0.3s ease; }
+.opportunity-card:hover { transform: translateY(-10px); box-shadow: 0 15px 25px rgba(0,0,0,0.4); }
+.card-date { font-size: 0.9em; color: #888; margin-bottom: 10px; }
+.card-title { font-size: 1.5em; font-weight: bold; margin-bottom: 15px; color: #ffffff; }
+.card-link { text-decoration: none; color: #f00; font-weight: bold; transition: color 0.3s ease; }
+.card-link:hover { color: #ff5050; }
+
+/* Video Intro Section */
+.video-intro-section { padding: 80px 20px; background-color: transparent; }
+.video-intro-container { max-width: 1100px; margin: 0 auto; display: flex; align-items: center; gap: 40px; background-color: rgba(10, 8, 12, 0.9); backdrop-filter: blur(8px); -webkit-backdrop-filter: blur(8px); border: 1px solid rgba(255, 255, 255, 0.05); padding: 50px; border-radius: 20px; }
+.video-text-content { flex: 1; text-align: left; }
+.video-text-content h2 { font-family: 'Montserrat', sans-serif; font-size: 2.8em; font-weight: 700; margin-top: 0; margin-bottom: 20px; color: #ffffff; }
+.video-text-content p { font-size: 1.1em; color: #c5c5d0; line-height: 1.7; margin-bottom: 30px; }
+.video-embed-wrapper { flex: 1.2; min-width: 400px; }
+.responsive-video { position: relative; padding-bottom: 56.25%; height: 0; overflow: hidden; border-radius: 10px; }
+.responsive-video iframe { position: absolute; top: 0; left: 0; width: 100%; height: 100%; border: 0; }
+
+/* Streaming Services Section */
+.streaming-section { background-color: rgba(10, 10, 10, 0.8); padding: 100px 20px; }
+.streaming-section .section-title h2 { text-align: center; text-transform: none; font-family: 'Montserrat', sans-serif; font-size: 2.8em; }
+.services-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(280px, 1fr)); gap: 30px; max-width: 1000px; margin: 40px auto 0; }
+.service-card { background-color: rgba(28, 28, 34, 0.9); padding: 30px 25px; border-radius: 16px; text-align: center; border: 1px solid rgba(255, 255, 255, 0.05); transition: transform 0.3s ease, box-shadow 0.3s ease; }
+.service-card:hover { transform: translateY(-8px); box-shadow: 0 10px 20px rgba(0, 0, 0, 0.4); }
+.service-logo { width: 80px; height: 80px; margin: 0 auto 25px auto; border-radius: 50%; overflow: hidden; display: flex; justify-content: center; align-items: center; background-color: rgba(0, 0, 0, 0.2); }
+.service-logo img { width: 100%; height: 100%; object-fit: cover; }
+.service-card p { color: #b0b0c0; font-size: 1.05em; line-height: 1.6; }
+
+/* === ESTILOS PARA LOS CARRUSELES DE POSTERS (CON SWIPER.JS) === */
+.poster-carousel-section {
+    position: relative;
+    padding: 100px 0;
+    background-color: #0a080c; 
+    overflow: hidden;
+}
+
+.poster-carousel-section::before {
+    content: '';
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    background-image: url('img/fondo-peliculas.jpg'); /* Fondo genérico para todos los carruseles */
+    background-size: cover;
+    background-position: center;
+    filter: blur(20px) brightness(0.4);
+    transform: scale(1.1);
+    z-index: 0;
+}
+
+.poster-carousel-section .section-title,
+.poster-carousel-section .swiper {
+    position: relative;
+    z-index: 1;
+}
+
+/* Apuntamos a cualquier swiper dentro de la sección */
+.poster-carousel-section .swiper {
+    width: 100%;
+    padding-top: 50px;
+    padding-bottom: 50px;
+}
+
+.swiper-slide {
+    background-position: center;
+    background-size: cover;
+    
+    /* CAMBIO CLAVE: Proporción de póster vertical (2 de ancho por 3 de alto) */
+    aspect-ratio: 2 / 3;
+    
+    /* AÑADIDO: Limita el ancho máximo para que no se estire demasiado */
+    max-width: 280px;
+
+    border-radius: 12px; /* AJUSTE: Bordes un poco más pronunciados */
+    box-shadow: 0 10px 30px rgba(0,0,0,0.7);
+    transition: transform 0.5s;
+}
+
+/* Efecto de reflejo (se adapta automáticamente a la nueva altura) */
+.swiper-slide::after {
+    content: '';
+    position: absolute;
+    left: 0;
+    bottom: -100%;
+    width: 100%;
+    height: 100%;
+    background: inherit;
+    transform: scaleY(-1);
+    -webkit-mask-image: linear-gradient(to bottom, rgba(0,0,0,0.3), rgba(0,0,0,0));
+    mask-image: linear-gradient(to bottom, rgba(0,0,0,0.3), rgba(0,0,0,0));
+}
+
+/* Estilo de las flechas de navegación (MODIFICADO) */
+.swiper-button-prev,
+.swiper-button-next {
+    /* El contenedor principal solo define el área y quita el fondo. */
+    /* YA NO LLEVA EL COLOR AQUÍ. */
+    background-color: transparent;
+    width: 60px;
+    height: 60px;
+}
+
+.swiper-button-prev:hover,
+.swiper-button-next:hover {
+    background-color: transparent;
+}
+
+.swiper-button-prev::after,
+.swiper-button-next::after {
+    /* Color rojo inicial aplicado directamente al ícono */
+    color: #d42a3e; 
+    
+    font-size: 40px;
+    font-weight: bold;
+    
+    /* La transición también va aquí para que sea suave */
+    transition: color 0.3s ease, text-shadow 0.3s ease;
+}
+/* El hover también se aplica directamente al ícono */
+.swiper-button-prev:hover::after,
+.swiper-button-next:hover::after {
+    color: #ff3c52; /* Rojo más brillante */
+    text-shadow: 0 0 15px rgba(255, 60, 82, 0.8); /* Efecto de brillo */
+}
+
+/* Contact Section & Forms */
+.contact-section { background-color: rgba(20, 20, 20, 0.9); }
+.contact-form { background-color: rgba(0, 0, 0, 0.7); padding: 40px; border-radius: 10px; max-width: 500px; margin: 0 auto; text-align: left; }
+.contact-form h3 { font-size: 1.8em; margin-bottom: 25px; }
+.contact-form input[type="text"], .contact-form input[type="email"], .contact-form input[type="password"], .contact-form textarea { width: 100%; padding: 15px; margin-bottom: 20px; border: 1px solid #555; border-radius: 5px; background-color: rgba(255, 255, 255, 0.05); color: #ffffff; font-size: 1em; }
+.contact-form textarea { min-height: 150px; resize: vertical; }
+.contact-form .btn-send-message { width: 100%; padding: 15px; font-size: 1.2em; }
+
+/* --- 5. PÁGINAS ESTÁTICAS Y DE PERFIL --- */
+main.static-page { padding-top: 120px; padding-bottom: 60px; background-color: transparent; min-height: 100vh; }
+.content-container { max-width: 900px; margin: 0 auto; padding: 40px 50px; background-color: rgba(7, 3, 10, 0.793); border-radius: 15px; border: 1px solid rgba(255, 0, 0, 0.1); text-align: left; backdrop-filter: blur(5px); -webkit-backdrop-filter: blur(5px); }
+.content-container h1 { font-size: 2.5em; border-bottom: 2px solid #d42a3e; padding-bottom: 15px; margin-top: 0; margin-bottom: 30px; }
+.content-container h2 { font-size: 1.8em; color: #eee; margin-top: 0; margin-bottom: 15px; }
+.content-container p { font-size: 1.05em; line-height: 1.7; color: #ccc; margin-top: 0; margin-bottom: 10px; }
+.content-container a { color: #d42a3e; font-weight: bold; text-decoration: none; transition: color 0.3s ease; }
+.content-container a:hover { color: #ff5353; text-decoration: underline; }
+.contact-grid { display: flex; gap: 40px; align-items: flex-start; }
+.contact-intro, .contact-details { flex: 1; }
+.contact-details { border-left: 1px solid rgba(212, 42, 62, 0.3); padding-left: 40px; }
+.contact-info-item { margin-bottom: 20px; }
+.contact-info-item strong { display: block; color: #aaa; font-size: 0.9em; margin-bottom: 5px; }
+.social-icons-contact { text-align: center; margin-top: 35px; padding-top: 35px; border-top: 1px solid rgba(212, 42, 62, 0.3); }
+.social-icons-contact h3 { margin-bottom: 30px; color: #eee; font-size: 1.5em; font-weight: 700; font-family: 'Orbitron', sans-serif; }
+.social-icons-contact a { color: #ccc; font-size: 2.5rem; margin: 0 18px; display: inline-block; transition: color 0.3s ease, transform 0.3s ease; }
+.social-icons-contact a:hover { transform: translateY(-5px) scale(1.1); }
+.social-icons-contact a:hover .fa-youtube { color: #FF0000; }
+.social-icons-contact a:hover .fa-whatsapp { color: #25D366; }
+.social-icons-contact a:hover .fa-envelope { color: #D44638; }
+
+/* Página Editar Perfil */
+.edit-profile-form h1 { font-size: 2em; margin-bottom: 40px; text-align: left; border: none; }
+.edit-profile-layout { display: flex; gap: 50px; align-items: flex-start; }
+.edit-form-column { flex: 2; }
+.profile-picture-column { flex: 0 0 160px; display: flex; flex-direction: column; align-items: center; text-align: center; gap: 15px; }
+.profile-pic-container { position: relative; width: 150px; height: 150px; cursor: pointer; }
+#profile-pic-preview { width: 100%; height: 100%; border-radius: 50%; object-fit: cover; border: 4px solid rgba(255, 255, 255, 0.1); transition: border-color 0.3s ease; }
+.profile-pic-container:hover #profile-pic-preview { border-color: rgba(24, 247, 247, 0.5); }
+.edit-icon-overlay { position: absolute; bottom: 5px; right: 5px; width: 40px; height: 40px; background-color: #18f7f7; border-radius: 50%; display: flex; justify-content: center; align-items: center; color: #0e0b12; font-size: 1.1em; box-shadow: 0 4px 10px rgba(24, 247, 247, 0.3); transition: transform 0.3s ease, box-shadow 0.3s ease; }
+.profile-pic-container:hover .edit-icon-overlay { transform: scale(1.1); box-shadow: 0 6px 15px rgba(24, 247, 247, 0.5); }
+.profile-pic-text { color: #ccc; }
+.profile-pic-text p { margin: 0; line-height: 1.4; }
+.profile-pic-text .small-text { font-size: 0.85em; color: #888; }
+.form-actions { margin-top: 30px; padding-top: 20px; border-top: 1px solid rgba(255, 255, 255, 0.1); text-align: right; }
+.info-column { flex: 1; display: flex; flex-direction: column; gap: 25px; }
+.static-info-box { background-color: rgba(17, 17, 17, 0.424); border: 1px solid rgba(255, 255, 255, 0.102); padding: 20px; border-radius: 8px; }
+.static-info-box h3 { margin-top: 0; font-size: 1.2em; color: #eee; }
+.static-info-box p { font-size: 0.9em; color: #aaa; }
+.static-info-data { background-color: rgba(28, 28, 28, 0.5); padding: 10px 15px; border-radius: 5px; font-weight: bold; font-family: monospace; font-size: 1.1em; color: #ccc; text-align: center; }
+.referral-section { background-color: rgba(212, 42, 62, 0.064); border: 1px solid #d42a3e9f; padding: 20px; margin-bottom: 0; border-radius: 8px; color: #e3e3e3; }
+.referral-section h3 { margin-top: 0; font-size: 1.2em; color: #ffffff; border-bottom: 2px solid rgba(212, 42, 62, 0.5); padding-bottom: 10px; margin-bottom: 15px; }
+.referral-section p { font-size: 0.9em; color: #aaa; line-height: 1.5; }
+.referral-code-wrapper { display: flex; align-items: center; gap: 15px; background-color: rgba(0, 0, 0, 0.5); padding: 10px 15px; border-radius: 5px; border: 1px solid rgba(255, 255, 255, 0.1); }
+.referral-code-wrapper code { font-size: 1.3em; font-weight: bold; color: #ff006a; flex-grow: 1; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+.copy-btn { padding: 8px 16px; background-color: #b3243a; color: white; border: none; border-radius: 6px; cursor: pointer; font-family: 'Nunito', sans-serif; font-weight: bold; transition: background-color 0.2s; flex-shrink: 0; }
+.copy-btn:hover { background-color: #cd3b53; }
+
+/* --- 6. DISEÑO RESPONSIVO --- */
+@media (max-width: 1024px) {
+    nav { padding: 0 15px; }
+    nav ul li { margin-left: 15px; }
+    .auth-buttons { gap: 10px; }
+    .auth-buttons .btn { padding: 8px 15px; font-size: 0.9em; }
+    .hero-content-block { max-width: 90%; padding: 40px 50px; }
+    .hero-logo-main img { height: 130px; }
+    .quote-box h1 { font-size: 1.8em; }
+    .section-title h2 { font-size: 2.7em; }
+}
+
+@media (max-width: 992px) {
+    .services-grid { grid-template-columns: repeat(auto-fit, minmax(250px, 1fr)); }
+}
+
+@media (max-width: 900px) {
+    .video-intro-container { flex-direction: column; padding: 40px 30px; }
+    .video-text-content { text-align: center; }
+    .video-embed-wrapper { width: 100%; min-width: auto; }
+}
+
+@media (max-width: 820px) {
+    footer { flex-direction: column; justify-content: center; gap: 20px; }
+    footer > p { position: static; transform: none; order: 2; }
+    .footer-links { order: 1; }
+    .edit-profile-layout { flex-direction: column; }
+}
+
+@media (max-width: 768px) {
+    header { position: static; }
+    nav { flex-direction: column; }
+    nav ul { margin-top: 15px; flex-direction: column; align-items: center; width: 100%; }
+    nav ul li { margin: 10px 0; }
+    .auth-buttons { margin-top: 15px; width: 100%; justify-content: center; }
+    main { padding-top: 0; }
+    .hero-section { height: auto; min-height: unset; padding: 60px 0; }
+    .hero-content-block { max-width: 95%; padding: 30px 25px; }
+    .hero-logo-main img { height: 100px; }
+    .quote-box h1 { font-size: 1.7em; }
+    .hero-actions { margin-top: 30px; flex-direction: column; align-items: center; }
+    .btn-hero-action { width: 90%; margin: 5px 0; padding: 12px 20px; }
+    .section-title h2 { font-size: 2.5em; }
+    .opportunity-cards { grid-template-columns: 1fr; }
+    main.static-page { padding-top: 40px; padding-bottom: 40px; }
+    .content-container { padding: 30px 25px; }
+    .content-container h1 { font-size: 2em; }
+    .content-container h2 { font-size: 1.5em; }
+    .contact-grid { flex-direction: column; gap: 0; }
+    .contact-details { border-left: none; padding-left: 0; margin-top: 30px; padding-top: 30px; border-top: 1px solid rgba(212, 42, 62, 0.3); }
+    .swiper-slide { width: 300px; }
+    .tabs-container { flex-direction: column; padding: 20px; }
+    .tabs-nav { flex-direction: row; flex-wrap: wrap; flex: 0 0 auto; }
+    .tab-button { flex-grow: 1; justify-content: center; border-left: none; border-bottom: 4px solid rgba(255, 255, 255, 0.1); font-size: 0.9em; }
+    .tab-button.active { border-left: none; border-bottom: 4px solid #d42a3e; }
+    .tabs-content { padding-left: 0; border-left: none; margin-top: 20px; }
+}
+
+@media (max-width: 480px) {
+    .auth-buttons .btn { padding: 10px 18px; font-size: 0.85em; }
+    .hero-logo-main img { height: 80px; }
+    .quote-box h1 { font-size: 1.5em; }
+    .section-title h2 { font-size: 2em; }
+    .contact-form { padding: 20px; }
+}
+/* =================================================== */
+/*        ESTILOS DESPLEGABLES (VERSIÓN PREMIUM)       */
+/* =================================================== */
+
+/* --- El Contenedor Global --- */
+.collapsible-container {
+    margin-top: 15px;
+    position: relative;
+}
+
+/* --- El Botón (Estado Inactivo) --- */
+.collapsible-button {
+    background: transparent; /* Totalmente integrado */
+    color: #dedeee; /* Un color suave para el texto */
+    cursor: pointer;
+    padding: 20px;
+    width: 100%;
+    border: none; /* Sin bordes */
+    border-radius: 8px;
+    text-align: left;
+    outline: none;
+    font-size: 1.1em;
+    font-family: 'Montserrat', sans-serif;
+    font-weight: 700;
+    position: relative; /* Para el pseudo-elemento del borde */
+    z-index: 2;
+    transition: color 0.3s ease;
+}
+/* Creamos un borde falso para poder animarlo con un degradado */
+.collapsible-button::before {
+    content: '';
+    position: absolute;
+    top: 0;
+    left: 0;
+    right: 0;
+    bottom: 0;
+    border-radius: inherit;
+    border: 1px solid rgba(255, 255, 255, 0.2); /* Borde por defecto muy sutil */
+    transition: all 0.4s ease;
+}
+
+/* --- Efecto al pasar el ratón --- */
+.collapsible-button:hover {
+    color: #ffffff;
+}
+.collapsible-button:hover::before {
+    border-color: #d42a3e;
+    /* El efecto de brillo "neón" */
+    box-shadow: 0 0 15px -2px rgba(212, 42, 62, 0.8);
+}
+
+/* --- Estado ACTIVO (cuando el panel está abierto) --- */
+.collapsible-button.active {
+    color: #ffffff;
+}
+.collapsible-button.active::before {
+    border-color: #d42a3e;
+    box-shadow: 0 0 15px -2px rgba(212, 42, 62, 0.8);
+    /* Aplanamos las esquinas inferiores para unirlo al panel */
+    border-bottom-left-radius: 0;
+    border-bottom-right-radius: 0;
+}
+
+/* --- El Icono (+) con animación elástica --- */
+.collapsible-button::after {
+    content: '\f067'; /* Icono "plus" */
+    font-family: "Font Awesome 6 Free";
+    font-weight: 900;
+    color: #888;
+    transition: transform 0.5s cubic-bezier(0.68, -0.55, 0.27, 1.55), color 0.3s ease; /* La magia elástica */
+}
+.collapsible-button:hover::after, .collapsible-button.active::after {
+    color: #d42a3e;
+}
+.collapsible-button.active::after {
+    transform: rotate(225deg); /* Gira más para un efecto más dramático */
+}
+
+/* --- El Panel de Contenido --- */
+.collapsible-content {
+    max-height: 0;
+    overflow: hidden;
+    transition: max-height 0.6s cubic-bezier(0.25, 0.46, 0.45, 0.94); /* Animación de despliegue natural */
+    background: linear-gradient(to bottom, rgba(25, 20, 36, 0.308), rgba(7, 6, 14, 0.95)); /* Degradado sutil */
+    border-radius: 0 0 8px 8px;
+    border: 1px solid #d42a3e;
+    border-top: none;
+    box-shadow: 0 10px 20px rgba(0,0,0,0.3); /* Sombra para levantarlo del fondo */
+    position: relative;
+    top: -1px; /* Para que se solape perfectamente con el botón */
+    z-index: 1;
+}
+
+/* --- El Contenido Interno del Panel --- */
+.content-inner {
+    padding: 20px 25px 25px 25px; /* Padding para que el contenido no toque los bordes */
+    /* Sombra interior para dar la sensación de profundidad */
+    box-shadow: inset 0 8px 10px -5px rgba(0, 0, 0, 0.5);
+}
+/* =================================================== */
+/*          FIN ESTILOS DESPLEGABLES (PREMIUM)         */
+/* =================================================== */
+
+/* =================================================== */
+/*             CORRECCIÓN PARA EL ICONO DEL HEADER     */
+/* =================================================== */
+
+/* Estilos para el icono de usuario por defecto en el header */
+.user-info .header-default-icon {
+    display: inline-flex; /* Usamos flex para centrar el icono fácilmente */
+    align-items: center;
+    justify-content: center;
+    
+    width: 39px;          /* Mismo ancho que la imagen de perfil */
+    height: 39px;         /* Mismo alto que la imagen de perfil */
+    border-radius: 50%;   /* Para que sea un círculo perfecto */
+    
+    background-color: rgba(255, 255, 255, 0.1); /* Un fondo sutil para el círculo */
+    border: 1px solid rgba(255, 255, 255, 0.2); /* Un borde ligero como el de la foto */
+    color: #e0e0e0;       /* Color del icono (el monigote) */
+    font-size: 22px;      /* Un tamaño adecuado para el icono dentro del círculo */
+    
+    /* Ajustes para que se alinee igual que la foto */
+    vertical-align: middle;
+    margin-right: 1px;
+}

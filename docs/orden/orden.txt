@@ -1,0 +1,45 @@
+
+ACTUAL
+
+LVTN/
+├── css/
+├── img/
+│   ├── fondo.jpg
+│   └── logo.png
+├── php/
+├── contacto.html
+├── home.html
+├── index.html
+├── login.php
+├── logout.php
+├── privacidad-y-seguridad.html
+├── registro.php
+├── style.css
+├── style_login.css
+├── style_registro.css
+└── terminos-y-condiciones.html
+
+
+PLANEADA
+
+LVTN/                   <-- 1. RAÍZ: Contenedor principal del proyecto.
+├── index.html          <--    La primera página que ve el usuario. Punto de entrada.
+
+├── css/                <-- 2. RECURSOS: Archivos que dan "forma y color".
+│   └── style.css       <--    Estilos para todo el sitio.
+│
+├── img/                <-- 2. RECURSOS: Archivos visuales.
+│   └── logo.png        <--    Imágenes estáticas.
+│
+├── js/                 <-- 2. RECURSOS: Archivos que dan "interactividad".
+│   └── main.js         <--    Comportamiento en el navegador del usuario.
+│
+├── php/                <-- 3. LÓGICA: El "cerebro" que procesa información.
+│   ├── login.php       <--    Script para iniciar sesión.
+│   ├── registro.php    <--    Script para registrar usuarios.
+│   └── includes/       <--    (Sub-lógica) Piezas de código para no repetir.
+│       └── db.php      <--    Ej: Conexión a la base de datos.
+│
+└── pages/              <-- 4. CONTENIDO: Otras páginas estáticas o vistas.
+    ├── contacto.html   <--    Páginas secundarias, bien organizadas.
+    └── terminos.html

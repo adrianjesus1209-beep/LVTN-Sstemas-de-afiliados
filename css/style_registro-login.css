@@ -1,0 +1,461 @@
+/* =================================================== */
+/*        ESTILOS MODERNOS PARA LOGIN Y REGISTRO      */
+/* =================================================== */
+
+/* --- ESTILOS GENERALES Y DE FONDO --- */
+body {
+    font-family: 'Nunito', sans-serif;
+    font-weight: 400;
+    line-height: 1.6;
+    color: #ffffff;
+    margin: 0;
+    padding: 0;
+    background-color: #0a0a0a;
+}
+
+.page-background {
+    background-image: url('img/fondo-noche.webp');
+    background-size: cover;
+    background-attachment: fixed;
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    z-index: -1;
+    filter: brightness(0.65) blur(1px);
+    transition: all 0.5s ease;
+}
+
+.page-content {
+    position: relative;
+    z-index: 1;
+    background-color: transparent;
+}
+
+/* --- HEADER --- */
+header {
+    background-color: rgba(14, 11, 18, 0.85);
+    backdrop-filter: blur(10px);
+    -webkit-backdrop-filter: blur(10px);
+    padding: 12px 0;
+    position: fixed;
+    top: 0;
+    width: 100%;
+    z-index: 1000;
+    box-shadow: 0 2px 15px rgba(0,0,0,0.3);
+}
+
+nav {
+    max-width: 1200px;
+    margin: 0 auto;
+    padding: 0 20px;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    height: 60px;
+}
+
+.logo img { 
+    height: 40px; 
+    transition: transform 0.3s ease; 
+}
+
+
+.home-button {
+    position: absolute;
+    left: 50%;
+    top: 50%;
+    transform: translate(-50%, -50%);
+}
+
+.home-button a {
+    color: #ffffff;
+    font-weight: bold;
+    font-size: 13px;
+    text-transform: uppercase;
+    text-decoration: none;
+    padding: 8px 16px;
+    transition: all 0.3s ease;
+}
+.home-button a:hover { color: #ff3c52; }
+
+/* --- BOTONES HEADER --- */
+.auth-buttons { display: flex; gap: 10px; }
+.btn {
+    font-family: 'Orbitron', sans-serif; /* Nota: 'Orbitron' no está en tu import de Google Fonts */
+    font-weight: 700;
+    font-size: 0.95em;
+    text-transform: uppercase;
+    letter-spacing: 0.9px;
+    border-radius: 5px;
+    padding: 8px 16px;
+    cursor: pointer;
+    border: 2px solid transparent;
+    text-decoration: none;
+    transition: all 0.3s ease;
+    color: #fff;
+}
+.btn-login { 
+    background-color: transparent; 
+    border-color: #d42a3e; 
+}
+.btn-login:hover { 
+    background-color: #d42a3e; 
+    box-shadow: 0 4px 12px rgba(212,42,62,0.6); 
+}
+.btn-register { 
+    background-color: #d42a3e; 
+    border-color: #d42a3e; 
+}
+.btn-register:hover { 
+    background-color: #ff3c52; 
+    box-shadow: 0 4px 12px rgba(255,60,82,0.6); 
+}
+
+/* --- FORMULARIO CENTRAL --- */
+.auth-page {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    min-height: 100vh;
+    padding: 120px 20px 40px;
+    box-sizing: border-box;
+}
+
+.auth-container {
+    background-color: rgba(10, 10, 10, 0.9);
+    backdrop-filter: blur(6px);
+    -webkit-backdrop-filter: blur(6px);
+    padding: 40px;
+    border-radius: 20px;
+    width: 100%;
+    max-width: 450px;
+    text-align: center;
+    border: 1px solid rgba(255, 255, 255, 0.1);
+    box-shadow: 0 8px 25px rgba(0,0,0,0.7);
+}
+
+.auth-container h2 {
+    font-size: 2.5em;
+    margin-top: 0;
+    margin-bottom: 30px;
+    font-weight: 700;
+}
+.letra-roja { color: #d42a3e; }
+
+/* --- GRUPOS DE INPUT --- */
+.form-group { margin-bottom: 20px; text-align: left; }
+.form-group label {
+    display: block;
+    margin-bottom: 8px;
+    font-size: 0.9em;
+    font-weight: bold;
+    color: #ccc;
+}
+.form-group input {
+    width: 100%;
+    padding: 12px 15px;
+    border: 1px solid #555;
+    border-radius: 8px;
+    background-color: rgba(255, 255, 255, 0.05);
+    color: #ffffff;
+    font-size: 1em;
+    box-sizing: border-box;
+    transition: all 0.3s ease;
+}
+.form-group input:focus {
+    border-color: #d42a3e;
+    background-color: rgba(255, 255, 255, 0.1);
+    outline: none;
+    box-shadow: 0 0 8px rgba(212,42,62,0.5);
+}
+
+/* --- CHECKBOX TÉRMINOS --- */
+.form-group-terms {
+    display: flex;
+    align-items: center;
+    font-size: 0.9em;
+    margin: 25px 0;
+    color: #bbb;
+    gap: 8px;
+}
+.form-group-terms input[type="checkbox"] {
+    width: 18px;
+    height: 18px;
+    accent-color: #d42a3e;
+    cursor: pointer;
+    border-radius: 4px;
+    transition: all 0.3s ease;
+}
+.form-group-terms label {
+    display: flex;
+    align-items: center;
+    gap: 5px;
+    cursor: pointer;
+}
+.form-group-terms a {
+    color: #d42a3e;
+    font-weight: bold;
+    text-decoration: none;
+    transition: color 0.3s ease;
+}
+.form-group-terms a:hover { color: #ff3c52; text-decoration: underline; }
+
+/* --- BOTÓN SUBMIT --- */
+.btn-submit {
+    width: 100%;
+    padding: 15px;
+    font-size: 1.2em;
+    background: linear-gradient(135deg,#d42a3e,#ff3c52);
+    border: none;
+    border-radius: 10px;
+    margin-top: 10px;
+    cursor: pointer;
+    transition: all 0.3s ease;
+}
+.btn-submit:hover {
+    background: linear-gradient(135deg,#ff3c52,#d42a3e);
+    transform: translateY(-2px);
+    box-shadow: 0 6px 15px rgba(255,60,82,0.5);
+}
+
+/* --- MENSAJES --- */
+.message {
+    padding: 15px;
+    margin-bottom: 20px;
+    border-radius: 8px;
+    font-weight: bold;
+    text-align: center;
+    animation: fadeIn 0.5s ease;
+}
+.message.error {
+    background-color: rgba(255, 0, 0, 0.3);
+    border: 1px solid #ff3c52;
+}
+.message.success {
+    background-color: rgba(0, 255, 85, 0.3);
+    border: 1px solid #00ff55;
+}
+
+/* --- ENLACES --- */
+.auth-container p { margin-top: 25px; color: #bbb; }
+.form-link { color: #d42a3e; font-weight: bold; text-decoration: none; }
+.form-link:hover { text-decoration: underline; }
+
+/* --- FOOTER --- */
+footer {
+    padding: 30px 40px;
+    background-color: #0e0b12;
+    border-top: 1px solid rgba(255, 255, 255, 0.1);
+    display: flex;
+    justify-content: flex-end;
+    align-items: center;
+    font-size: 0.9em;
+    color: #aaa;
+    position: relative;
+}
+footer > p {
+    position: absolute;
+    left: 50%;
+    transform: translateX(-50%);
+    margin: 0;
+}
+.footer-links { display: flex; gap: 15px; }
+.footer-links a {
+    background-color: rgba(36, 36, 46, 0.6);
+    border: 1px solid rgba(255, 255, 255, 0.15);
+    color: #d1d1d1;
+    padding: 5px 20px;
+    border-radius: 25px;
+    text-decoration: none;
+    transition: all 0.3s ease;
+}
+.footer-links a:hover {
+    background-color: rgba(63, 63, 80, 0.77);
+    color: #ffffff;
+}
+
+/* --- ANIMACIONES --- */
+@keyframes fadeIn { from {opacity: 0;} to {opacity:1;} }
+
+/* --- RESPONSIVE --- */
+@media (max-width: 820px) {
+    footer { flex-direction: column; justify-content: center; gap: 20px; }
+    footer > p { position: static; transform: none; order: 2; }
+    .footer-links { order: 1; }
+}
+
+/* --- ESTILOS PARA EL CAMPO DE CONTRASEÑA CON ICONO (Añadido/Adaptado) --- */
+.password-container {
+    position: relative;
+    width: 100%;
+    margin-top: 8px; /* Ajusta este margen para que no se pegue a la etiqueta */
+}
+
+/* Ajusta los inputs dentro del .password-container */
+.password-container input[type="password"],
+.password-container input[type="text"] {
+    width: 100%;
+    padding-right: 45px; /* Más espacio para el icono */
+    /* Tus estilos de .form-group input ya se aplican, solo ajustamos el padding-right */
+}
+
+.toggle-password {
+    position: absolute;
+    right: 15px; /* Distancia desde el borde derecho */
+    top: 50%;
+    transform: translateY(-50%);
+    cursor: pointer;
+    color: #999; /* Color del icono */
+    font-size: 1.1em; /* Tamaño del icono */
+    z-index: 10; /* Asegura que el icono esté por encima del input */
+    transition: color 0.2s ease;
+}
+
+.toggle-password:hover {
+    color: #d42a3e; /* Cambia a tu color de énfasis al pasar el ratón */
+}
+/* ================================================= */
+/*  ESTILOS BARRA DE CARGA - RESPLANDOR PULSANTE     */
+/* ================================================= */
+
+#loading-bar {
+  position: fixed;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 3px;
+  background-color: #ff0000;
+  z-index: 9999;
+  
+  /* --- MEJORA 1: RESPLANDOR INICIAL --- */
+  box-shadow: 0 0 10px rgba(255, 0, 0, 0.7);
+
+  /* --- MEJORA 2: SE AÑADE LA ANIMACIÓN DE PULSO --- */
+  animation: pulse-glow 1.5s infinite alternate;
+  
+  transform: scaleX(0);
+  transform-origin: left;
+  opacity: 1;
+  transition: transform 0.3s ease-out, opacity 0.5s ease 0.3s;
+}
+
+#loading-bar.loading {
+  transform: scaleX(0.9);
+  transition: transform 15s cubic-bezier(0.23, 1, 0.32, 1);
+}
+
+#loading-bar.finished {
+  transform: scaleX(1);
+  opacity: 0;
+  transition: transform 0.3s ease-in-out, opacity 0.5s ease 0.3s;
+}
+
+/* --- MEJORA 3: DEFINICIÓN DE LA ANIMACIÓN PULSANTE --- */
+@keyframes pulse-glow {
+  from {
+    box-shadow: 0 0 5px rgba(255, 0, 0, 0.6), 0 0 10px rgba(255, 0, 0, 0.6);
+  }
+  to {
+    box-shadow: 0 0 15px rgba(255, 0, 0, 1), 0 0 25px rgba(255, 0, 0, 1);
+  }
+}
+/*
+========================================================
+ESTILOS ADAPTADOS (VERSIÓN 2) PARA VALIDACIÓN DE PAGO
+========================================================
+*/
+
+/* Hacemos el contenedor más ancho para el contenido de pago */
+.auth-container.payment-page {
+    max-width: 700px;
+    text-align: left;
+}
+
+/* Centramos solo el título principal */
+.auth-container.payment-page h2 {
+    text-align: center;
+}
+
+/* Contenedor de Instrucciones de Pago */
+.payment-instructions {
+    background-color: rgba(0, 0, 0, 0.2); /* Fondo sutil que encaja con el tema */
+    border-left: 4px solid #d42a3e; /* Tu color de acento principal */
+    padding: 25px;
+    margin: 35px 0;
+    border-radius: 8px; /* Bordes consistentes con tu diseño */
+    border: 1px solid rgba(255, 255, 255, 0.05);
+}
+
+.payment-instructions h4 {
+    font-family: 'Orbitron', sans-serif; /* Tu fuente para títulos */
+    margin-top: 0;
+    font-size: 1.5em;
+    color: #ffffff;
+    border-bottom: 1px solid rgba(255, 255, 255, 0.1);
+    padding-bottom: 15px;
+    margin-bottom: 20px;
+}
+
+.payment-instructions ul {
+    list-style-type: none;
+    padding-left: 0;
+    margin: 20px 0 0 0;
+}
+
+.payment-instructions li {
+    padding: 14px 5px;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    border-bottom: 1px dashed rgba(255, 255, 255, 0.1); /* Separador punteado */
+    font-size: 1.05em;
+}
+
+.payment-instructions li:last-child {
+    border-bottom: none;
+}
+
+.payment-instructions li strong {
+    color: #aaa; /* Color para las etiquetas */
+    font-weight: 400; /* Usando Nunito normal */
+}
+
+.payment-instructions li span {
+    color: #ffffff;
+    font-weight: bold;
+    font-family: monospace; /* Fuente de código para los datos */
+    font-size: 1.1em;
+}
+
+/* Separador horizontal */
+hr {
+    border: 0;
+    height: 1px;
+    background: rgba(255, 255, 255, 0.1);
+    margin: 40px 0;
+}
+
+/* Contenedor del formulario */
+.payment-validation-form h4 {
+    font-family: 'Orbitron', sans-serif;
+    font-size: 1.5em;
+    color: #ffffff;
+}
+
+.payment-validation-form p {
+    color: #bbb;
+    margin-bottom: 25px;
+}
+
+/* Estilo específico para el input del código, heredando el resto de .form-group input */
+#codigo_comprobante {
+    text-transform: uppercase;
+    font-family: 'Orbitron', sans-serif;
+    font-size: 1.5em;
+    text-align: center;
+    letter-spacing: 4px;
+    padding: 14px;
+    border-color: rgba(212, 42, 62, 0.5); /* Borde rojo sutil */
+}
