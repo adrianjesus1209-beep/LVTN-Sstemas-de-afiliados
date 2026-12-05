@@ -48,7 +48,7 @@ if (!defined('MEMBERSHIP_PRICE')) {
 // ===================== RUTAS DEL PROYECTO =====================
 // Base URL del sitio (ej. '/LVTN' en local, '/' si está en la raíz del dominio).
 if (!defined('BASE_URL')) {
-    define('BASE_URL', '/Proyectos/LVTN-Sstemas-de-afiliados');
+    define('BASE_URL', '/Proyectos/Sistemas/LVTN-Sstemas-de-afiliados');
 }
 // Directorio donde se guardan las fotos de perfil.
 define('UPLOAD_DIR', __DIR__ . '/../uploads/perfiles/');
